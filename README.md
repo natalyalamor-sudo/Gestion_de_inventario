@@ -41,23 +41,18 @@ la moneda y las etiquetas de los campos se editan desde la propia aplicación.
 | Excel | openpyxl 3.1.5 + pandas 3.1.1 |
 | Pruebas | pytest 9.2.0 |
 
-## Entorno virtual (uso local)
+## Publicar en Streamlit Community Cloud
 
-En esta copia de trabajo ya existe el entorno virtual `.venv` con las
-dependencias instaladas. Git lo excluye automáticamente porque no es portable
-ni debe subirse a GitHub. Para usarlo en esta Mac:
+Sube los archivos descomprimidos a la raíz del repositorio de GitHub.
+En Streamlit Community Cloud, selecciona Create app, el repositorio, su rama
+y `app.py` como archivo principal. Usa Python 3.12. Los módulos incluidos
+funcionan sin una clave de DeepSeek.
 
-```bash
-cd "ruta/a/GESTIÓN DE INVENTARIO"
-source .venv/bin/activate
-python -m streamlit run app.py
-```
-
-La aplicación abrirá una página en el navegador, normalmente en
-`http://localhost:8501`.
-
-> Al clonar el repositorio en otra computadora no existirá `.venv`; créalo con
-> los pasos de la siguiente sección.
+Al iniciar, la app crea una base SQLite vacía en `data/inventario.db`.
+El almacenamiento local de Community Cloud es temporal. Usa datos de prueba
+en este despliegue. Para operación continua, usa un volumen persistente con
+`INVENTORY_DB_PATH` en un servidor propio o adapta la app a una base externa.
+Conserva tu archivo original y utiliza la descarga de respaldos de la app.
 
 ## Instalación paso a paso desde cero
 
